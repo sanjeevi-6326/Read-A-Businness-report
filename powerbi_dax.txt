@@ -1,0 +1,15 @@
+Power BI build steps (load sales_raw.csv and products.csv)
+
+1. Power Query, sales table (name it Sales): Trim > Capitalize Each Word on Region,
+   then Remove Duplicates on Order ID. Result: 72 rows. Set Date to Date type.
+2. New table:
+   Calendar = CALENDAR(DATE(2026,1,1), DATE(2026,6,30))
+   Mark it as a date table.
+3. Relationships: Products[Product] 1-* Sales[Product]; Calendar[Date] 1-* Sales[Date]
+4. Measures:
+   Revenue = SUMX(Sales, Sales[Units] * RELATED(Products[Price]))
+   Units Sold = SUM(Sales[Units])
+   Previous Month Revenue = CALCULATE([Revenue], DATEADD('Calendar'[Date], -1, MONTH))
+   MoM Growth % = DIVIDE([Revenue] - [Previous Month Revenue], [Previous Month Revenue])
+   Revenue Share % = DIVIDE([Revenue], CALCULATE([Revenue], ALLSELECTED(Sales), ALLSELECTED(Products)))
+5. Visuals: cards (Revenue, Units Sold), column chart by month, bar charts by product and region.

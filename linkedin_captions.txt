@@ -1,0 +1,11 @@
+CAPTION 1
+Lesson 17: reading a business report 📊
+In my practice sales data, backpacks were just 7.1% of units but 48.4% of revenue. A small drop in backpacks was enough to pull May's total down.
+Lesson for me: look past the total before drawing conclusions.
+GitHub: [paste your folder link]
+#DataAnalytics #Excel #BusinessIntelligence #LearningInPublic
+
+CAPTION 2
+Best seller by units isn't always the best earner. Practised reading that from a sample sales report 📈
+[paste your folder link]
+#Excel #DataAnalytics
